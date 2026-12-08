@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emirhan Selim Uzun · Senior Flutter Developer</title>
+<meta name="description" content="Senior Flutter developer with 6+ years in mobile. Primary mobile engineer at Sporsepeti, author of four apps on the App Store.">
+<meta property="og:title" content="Emirhan Selim Uzun · Senior Flutter Developer">
+<meta property="og:description" content="6+ years in mobile. Primary mobile engineer at Sporsepeti, four apps of my own on the App Store.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uemirhanselim.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://uemirhanselim.github.io/assets/og.jpg">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var t = null;
+    if (t) document.documentElement.dataset.theme = t;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --surface-2: #f0f0ec;
+    --line: #e4e4de;
+    --text: #15171c;
+    --muted: #5d626d;
+    --faint: #8a8f99;
+    --accent: #2563eb;
+    --accent-2: #7c3aed;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
+    --shadow-hover: 0 2px 4px rgba(16, 24, 40, .05), 0 18px 40px rgba(16, 24, 40, .10);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0d12; --surface: #12151c; --surface-2: #181c25; --line: #232835;
+      --text: #eceef3; --muted: #a1a7b3; --faint: #6f7684; --accent: #6ea8ff; --accent-2: #a78bfa;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+      --shadow-hover: 0 2px 4px rgba(0,0,0,.35), 0 20px 44px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0d12; --surface: #12151c; --surface-2: #181c25; --line: #232835;
+    --text: #eceef3; --muted: #a1a7b3; --faint: #6f7684; --accent: #6ea8ff; --accent-2: #a78bfa;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+    --shadow-hover: 0 2px 4px rgba(0,0,0,.35), 0 20px 44px rgba(0,0,0,.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* progress bar */
+  #progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 20; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+  /* background glow */
+  .glow { position: absolute; left: 50%; top: -140px; width: 100vw; height: 760px; transform: translateX(-50%); pointer-events: none; z-index: -1;
+    background:
+      radial-gradient(520px 340px at 22% 45%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      radial-gradient(480px 320px at 80% 30%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%); }
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color .2s;
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+  nav .brand { font-weight: 700; text-decoration: none; letter-spacing: -.01em; margin-right: auto; }
+  nav .links { display: flex; gap: 22px; }
+  nav .links a { text-decoration: none; color: var(--muted); font-size: 14.5px; transition: color .15s; }
+  nav .links a:hover, nav .links a.active { color: var(--text); }
+  .theme-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--text); cursor: pointer; display: grid; place-items: center; }
+  .theme-btn svg { width: 17px; height: 17px; }
+  .icon-sun { display: none; }
+  :root[data-theme="dark"] .icon-sun { display: block; }
+  :root[data-theme="dark"] .icon-moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .icon-sun { display: block; }
+    :root:not([data-theme="light"]) .icon-moon { display: none; }
+  }
+
+  /* hero */
+  .hero { position: relative; padding: 76px 0 44px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(38px, 5.6vw, 60px); line-height: 1.05; letter-spacing: -.038em; margin: 0 0 20px; }
+  .hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  .hero h1 .line > span { display: inline-block; }
+  .hero h1 .muted { color: var(--muted); }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+  .hero p.lead strong { color: var(--text); font-weight: 600; }
+  .avatar-wrap { position: relative; }
+  .avatar { width: 208px; height: 208px; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); box-shadow: var(--shadow); }
+  .avatar-wrap::before { content: ""; position: absolute; inset: -10px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent-2), transparent 60%, var(--accent)); opacity: .35; z-index: -1;
+    animation: spin 14s linear infinite; filter: blur(6px); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted);
+    border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px 5px 10px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(34,197,94,.05); } }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 12px; text-decoration: none;
+    font-weight: 600; font-size: 14.5px; border: 1px solid var(--line); background: var(--surface); transition: border-color .15s, box-shadow .15s; }
+  .btn:hover { border-color: var(--faint); box-shadow: var(--shadow); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn svg { width: 17px; height: 17px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; margin: 8px 0 24px; }
+  .stats div { background: var(--surface); padding: 20px 22px; }
+  .stats b { display: block; font-size: 30px; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stats span { color: var(--muted); font-size: 14px; }
+
+  /* sections */
+  section { padding: 64px 0 8px; scroll-margin-top: 60px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h2 { font-size: clamp(27px, 3.5vw, 36px); letter-spacing: -.028em; line-height: 1.15; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 30px; max-width: 660px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    transition: box-shadow .25s, border-color .25s, transform .25s; }
+  .lift:hover { box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); transform: translateY(-3px); }
+
+  /* featured job */
+  .job { padding: 30px; }
+  .job-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 34px; align-items: start; }
+  .job-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .app-icon { width: 56px; height: 56px; border-radius: 13px; border: 1px solid var(--line); flex: none; }
+  .job-head h3, .app h3 { margin: 0; font-size: 20px; letter-spacing: -.015em; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .job .intro { color: var(--muted); margin: 0 0 16px; }
+  .job .intro b { color: var(--text); }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  .pillar { border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 18px; }
+  .pillar h4 { margin: 0 0 6px; font-size: 15.5px; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .pillar h4 em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+    padding: 2px 8px; border-radius: 999px; }
+  .pillar p { margin: 0; color: var(--muted); font-size: 14.3px; }
+  ul.points { margin: 12px 0 16px; padding: 0; list-style: none; }
+  ul.points li { position: relative; padding-left: 18px; margin: 8px 0; color: var(--muted); }
+  ul.points li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  ul.points li b { color: var(--text); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12.5px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+  .store-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+  .store { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border-radius: 10px; font-size: 13.5px;
+    font-weight: 600; text-decoration: none; background: var(--text); color: var(--bg); }
+  .store.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .store svg { width: 15px; height: 15px; }
+  .rating { font-size: 13.5px; color: var(--muted); margin-left: 4px; }
+  .rating b { color: var(--text); }
+
+  .phones { display: flex; gap: 12px; align-items: flex-start; justify-content: center; }
+  .phones img { width: calc((100% - 24px) / 3); max-width: 170px; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--surface-2); cursor: zoom-in; }
+  .phones img:nth-child(2) { margin-top: 22px; }
+
+  /* indie apps */
+  .apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .app { padding: 24px; display: grid; grid-template-columns: 1fr 200px; gap: 22px; }
+  .app .phones { gap: 8px; }
+  .app .phones img { width: calc((100% - 8px) / 2); border-radius: 12px; }
+  .app .phones img:nth-child(2) { margin-top: 18px; }
+  .app p { color: var(--muted); margin: 0 0 6px; font-size: 15px; }
+  .app ul.points { margin: 8px 0 14px; font-size: 14.3px; }
+  .app ul.points li { margin: 6px 0; }
+  .app .store-links { margin-top: 14px; }
+
+  /* timeline */
+  .timeline { position: relative; display: grid; gap: 14px; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; }
+  .timeline .rail { position: absolute; left: 6px; top: 10px; width: 2px; height: calc(100% - 20px); border-radius: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2)); transform-origin: top; transform: scaleY(0); }
+  html:not(.anim) .timeline .rail { transform: none; }
+  .role { position: relative; padding: 22px 24px; display: grid; grid-template-columns: 170px 1fr; gap: 24px; }
+  .role::before { content: ""; position: absolute; left: -26px; top: 28px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent); }
+  .role .when { color: var(--faint); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .role h3 { margin: 0 0 2px; font-size: 18px; letter-spacing: -.01em; }
+  .role .org { color: var(--muted); font-size: 14.5px; margin-bottom: 8px; }
+  .role p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .role p:last-child { margin-bottom: 0; }
+
+  /* open source */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .item { padding: 22px 24px; }
+  .item h3 { margin: 0 0 2px; font-size: 17px; }
+  .item h3 code { font: 600 16px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .item .meta { margin-bottom: 10px; }
+  .item p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+  .item p:last-child { margin-bottom: 0; }
+  .item a.link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .item a.link:hover { text-decoration: underline; }
+
+  /* projects grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .proj { overflow: hidden; display: flex; flex-direction: column; }
+  .proj .shot { height: 210px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: flex; gap: 8px; justify-content: center;
+    align-items: flex-end; padding: 18px 18px 0; overflow: hidden; cursor: zoom-in; }
+  .proj .shot img { height: 100%; width: auto; border-radius: 10px 10px 0 0; object-fit: cover; object-position: top; box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    transition: transform .4s ease; }
+  .proj:hover .shot img { transform: translateY(-6px); }
+  .proj .shot img.wide { width: 100%; height: 100%; object-fit: cover; }
+  .proj .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .proj h3 { margin: 0 0 2px; font-size: 17px; letter-spacing: -.01em; }
+  .proj .meta { margin-bottom: 8px; font-size: 13.5px; }
+  .proj p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+  .proj .tags { margin-top: auto; }
+  .proj a.more { font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 12px; }
+  .proj a.more:hover { text-decoration: underline; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill { padding: 22px; }
+  .skill h3 { margin: 0 0 12px; font-size: 16px; }
+
+  .contact { padding: 44px; text-align: center; margin: 64px 0 0; position: relative; overflow: hidden; }
+  .contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 200px at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent); pointer-events: none; }
+  .contact h2 { margin-bottom: 8px; position: relative; }
+  .contact .sub { margin: 0 auto 24px; position: relative; }
+  .contact .actions { justify-content: center; position: relative; }
+  footer { color: var(--faint); font-size: 13.5px; text-align: center; padding: 36px 0 48px; }
+
+  dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+  dialog::backdrop { background: rgba(5,7,10,.82); backdrop-filter: blur(4px); }
+  dialog img { max-width: 92vw; max-height: 88vh; border-radius: 14px; }
+  dialog button { position: fixed; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.14); color: #fff; font-size: 22px; cursor: pointer; }
+
+  /* elements GSAP animates start hidden only when JS + motion are on */
+  html.anim [data-hero], html.anim [data-reveal] { opacity: 0; }
+
+  @media (max-width: 960px) {
+    .apps { grid-template-columns: 1fr; }
+    .grid, .skills { grid-template-columns: 1fr 1fr; }
+    .job-top { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 0 18px; }
+    nav .links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 26px; }
+    .hero .avatar-wrap { order: -1; justify-self: start; }
+    .hero .avatar { width: 116px; height: 116px; }
+    .hero p.lead { font-size: 17px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .grid, .skills, .two, .pillars { grid-template-columns: 1fr; }
+    .app { grid-template-columns: 1fr; }
+    .app .phones { justify-content: flex-start; }
+    .app .phones img { max-width: 140px; }
+    .role { grid-template-columns: 1fr; gap: 4px; }
+    .job, .contact { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Emirhan Selim Uzun</a>
+    <div class="links">
+      <a href="#work">Sporsepeti</a>
+      <a href="#apps">My apps</a>
+      <a href="#experience">Experience</a>
+      <a href="#open-source">Open source</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div>
+      <div class="badges" data-hero>
+        <div class="status"><i></i>Freelance · open to new roles</div>
+        <div class="status">Denizli, Turkey · Remote</div>
+      </div>
+      <h1>
+        <span class="line"><span>Senior Flutter Developer.</span></span>
+        <span class="line"><span class="muted">I build mobile apps</span></span>
+        <span class="line"><span class="muted">and ship them.</span></span>
+      </h1>
+      <p class="lead" data-hero>I'm Emirhan. I've been building mobile apps for <strong>6+ years</strong>, mostly in Flutter, with native <strong>Swift</strong> and <strong>Kotlin</strong> when a feature needs it. At <strong>Sporsepeti</strong> I'm the primary mobile engineer, and I've built and published <strong>four apps of my own</strong> on the App Store.</p>
+      <div class="actions" data-hero>
+        <a class="btn primary" href="mailto:uemirhanselim@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email me
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/emirhanselimuzun-631078209/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/uemirhanselim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <div class="avatar-wrap" data-hero>
+      <img class="avatar" src="assets/avatar.webp" alt="Emirhan Selim Uzun" width="208" height="208">
+    </div>
+  </header>
+
+  <div class="stats" data-reveal>
+    <div><b data-count="6" data-suffix="+">6+</b><span>years building mobile apps</span></div>
+    <div><b data-count="478">478</b><span>merged PRs at Sporsepeti</span></div>
+    <div><b data-count="4">4</b><span>apps of my own on the App Store</span></div>
+    <div><b data-count="34">34</b><span>languages in my largest app</span></div>
+  </div>
+
+  <!-- SPORSEPETI -->
+  <section id="work">
+    <p class="eyebrow" data-reveal>Main role</p>
+    <h2 data-reveal>Sporsepeti</h2>
+    <p class="sub" data-reveal>A tennis and padel app for booking courts, finding opponents and playing in leagues. Live since 2022 on iOS and Android, rated 4.3★ on the App Store.</p>
+
+    <div class="card job" data-reveal>
+      <div class="job-top">
+        <div>
+          <div class="job-head">
+            <img class="app-icon" src="assets/ic-sp.webp" alt="" width="56" height="56">
+            <div>
+              <h3>Software Engineer (Mobile / Flutter)</h3>
+              <div class="meta">Aug 2025 – present · Remote<br>Full time until Oct 2026, freelance since</div>
+            </div>
+          </div>
+          <p class="intro">I'm the primary mobile engineer on the app: <b>478 merged pull requests</b> since August 2025 and most of the commits on the Flutter codebase. I also run its releases and step into the backend when a feature needs it.</p>
+          <ul class="points">
+            <li><b>Release manager</b> for every store release from v2.2.20 to v2.41 on GitHub Actions and Codemagic. Added dSYM upload to Crashlytics from CI, moved Android to Gradle Kotlin DSL and iOS to Swift Package Manager.</li>
+            <li>Moved the whole app to Flutter's decoupled <b>material_ui / cupertino_ui</b> packages.</li>
+            <li><b>Push and deep links</b>: fixed FCM/APNs token crashes and duplicate iOS foreground notifications, added push-driven tab badges and deep-link targets for banners and stories.</li>
+            <li><b>Backend</b>: Node/Express endpoints with tests and OpenAPI docs (invite codes, contact matching, player search), a TypeScript Cloud Function that grants and refunds league tickets, Go changes to the ELO service, Next.js admin links.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Flutter</span><span class="tag">Provider · MVVM</span><span class="tag">go_router</span><span class="tag">RevenueCat</span><span class="tag">FCM / APNs</span><span class="tag">GitHub Actions</span><span class="tag">Codemagic</span><span class="tag">Node.js</span><span class="tag">Go</span>
+          </div>
+          <div class="store-links">
+            <a class="store" href="https://apps.apple.com/tr/app/sporsepeti-tennis-padel/id1628877345" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.59-2.77-1.8-3.37-1.83-1.43-.15-2.8.84-3.52.84-.73 0-1.850-.82-3.04-.8a4.5 4.5 0 0 0-3.8 2.31c-1.62 2.81-.41 6.97 1.170 9.25.77 1.12 1.69 2.37 2.9 2.33 1.16-.05 1.6-.75 3.01-.75 1.4 0 1.8.75 3.03.73 1.25-.02 2.04-1.14 2.8-2.26.88-1.3 1.25-2.55 1.27-2.62-.03-.01-2.43-.93-2.44-3.7zM14.06 5.77c.64-.78 1.08-1.85.96-2.93-.93.04-2.05.62-2.71 1.39-.6.69-1.12 1.79-.98 2.85 1.04.08 2.1-.53 2.73-1.31z"/></svg>
+              App Store
+            </a>
+            <span class="rating"><b>4.3★</b> · 315 ratings</span>
+          </div>
+        </div>
+        <div class="phones" data-parallax>
+          <img src="assets/sp-1.webp" alt="Sporsepeti screenshot" loading="lazy">
+          <img src="assets/sp-2.webp" alt="Sporsepeti screenshot" loading="lazy">
+          <img src="assets/sp-3.webp" alt="Sporsepeti screenshot" loading="lazy">
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar" data-reveal>
+          <h4>Challenge system <em>~19k lines</em></h4>
+          <p>I designed and built the Defi League challenge model end to end in two months: ticket checkout with a card form and 3-D Secure recovery, standings, a league group chat, countdowns, score confirmation and score disputes, campaign codes.</p>
+        </div>
+        <div class="pillar" data-reveal>
+          <h4>Opponent Finder <em>~25k lines</em></h4>
+          <p>The matchmaking module: filters, map view, city rankings with ELO change, level-based matching, the challenge card, request quotas and rescheduling a match with the opponent's approval.</p>
+        </div>
+        <div class="pillar" data-reveal>
+          <h4>Subscriptions <em>−2.4k legacy lines</em></h4>
+          <p>I own RevenueCat in the app. Shipped Paywall v2, rebuilt it as Subscription V3, ran pricing experiments and an A/B test, and added a Yearly Plus plan whose league tickets the backend grants and revokes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDIE APPS -->
+  <section id="apps">
+    <p class="eyebrow" data-reveal>My own apps</p>
+    <h2 data-reveal>Four apps on the App Store, built alone</h2>
+    <p class="sub" data-reveal>Product, design, code, native layers, backend, subscriptions and store pages. Store listings and screenshots for every language come out of my own scripts on the App Store Connect and Google Play APIs.</p>
+
+    <div class="apps">
+      <article class="card app lift" data-reveal>
+        <div>
+          <div class="job-head">
+            <img class="app-icon" src="assets/ic-dl.webp" alt="" width="56" height="56">
+            <div><h3>Dhikr Lock</h3><div class="meta">Flutter + Swift + Kotlin · ~45k lines</div></div>
+          </div>
+          <p>An app blocker for Muslims: before a distracting app opens, you get a Quran verse, a hadith or a short dhikr.</p>
+          <ul class="points">
+            <li>iOS: <b>Screen Time</b> shield and device-activity extensions plus a <b>WidgetKit</b> widget in Swift</li>
+            <li>Android: a <b>Kotlin AccessibilityService</b> and App Widgets, bridged to Flutter over platform channels</li>
+            <li>Data stays on the device. EN/TR/AR with right-to-left, 85 test files</li>
+          </ul>
+          <div class="store-links">
+            <a class="store" href="https://apps.apple.com/app/id6818562757" target="_blank" rel="noopener">App Store</a>
+            <a class="store ghost" href="https://play.google.com/store/apps/details?id=dev.uemirhanselim.dhikrlock" target="_blank" rel="noopener">Google Play</a>
+          </div>
+        </div>
+        <div class="phones" data-parallax>
+          <img src="assets/dl-1.webp" alt="Dhikr Lock screenshot" loading="lazy">
+          <img src="assets/dl-2.webp" alt="Dhikr Lock screenshot" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card app lift" data-reveal>
+        <div>
+          <div class="job-head">
+            <img class="app-icon" src="assets/ic-on.webp" alt="" width="56" height="56">
+            <div><h3>Onyra</h3><div class="meta">Flutter + Firebase + Gemini · ~16k lines</div></div>
+          </div>
+          <p>A private AI dream journal. Say your dream out loud and get a reading in about a minute, plus a painting of it.</p>
+          <ul class="points">
+            <li>AI runs in <b>TypeScript Cloud Functions</b> on Vertex AI, with per-user quotas set from server parameters</li>
+            <li>Dreams live in <b>on-device SQLite</b> with live streams; the server never stores dream text</li>
+            <li><b>34 languages</b> incl. Arabic, Hebrew, Urdu; a test matrix renders 10 screens in each to catch overflow</li>
+          </ul>
+          <div class="store-links">
+            <a class="store" href="https://apps.apple.com/app/id6831313877" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+        <div class="phones" data-parallax>
+          <img src="assets/on-1.webp" alt="Onyra screenshot" loading="lazy">
+          <img src="assets/on-2.webp" alt="Onyra screenshot" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card app lift" data-reveal>
+        <div>
+          <div class="job-head">
+            <img class="app-icon" src="assets/ic-hf.webp" alt="" width="56" height="56">
+            <div><h3>Habitfold</h3><div class="meta">Native iOS · SwiftUI + SwiftData</div></div>
+          </div>
+          <p>A calm habit tracker made for the foldable iPhone: unfold it and Today splits into two panes.</p>
+          <ul class="points">
+            <li><b>SwiftUI + SwiftData</b>, StoreKit 2 subscriptions, local reminders</li>
+            <li>Adaptive two-pane layout and a half-open Focus mode</li>
+            <li><b>94 Swift Testing tests</b>, zero third-party dependencies</li>
+          </ul>
+          <div class="store-links">
+            <a class="store" href="https://apps.apple.com/app/id6827594811" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+        <div class="phones" data-parallax>
+          <img src="assets/hf-1.webp" alt="Habitfold screenshot" loading="lazy">
+          <img src="assets/hf-3.webp" alt="Habitfold screenshot" loading="lazy">
+        </div>
+      </article>
+
+      <article class="card app lift" data-reveal>
+        <div>
+          <div class="job-head">
+            <img class="app-icon" src="assets/ic-bw.webp" alt="" width="56" height="56">
+            <div><h3>Bakeworth</h3><div class="meta">Flutter · offline-first</div></div>
+          </div>
+          <p>Helps home bakers work out what a cake really costs, what to charge, and send the customer a quote.</p>
+          <ul class="points">
+            <li>A pure-Dart <b>costing engine</b>: unit and density conversions, nested sub-recipes, labour, overhead, profit and rounding</li>
+            <li>Works fully offline; backup and restore to a file</li>
+            <li><b>16 languages</b> with overflow tests, one-time purchase or yearly plan</li>
+          </ul>
+          <div class="store-links">
+            <a class="store" href="https://apps.apple.com/app/id6838745742" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+        <div class="phones" data-parallax>
+          <img src="assets/bw-1.webp" alt="Bakeworth screenshot" loading="lazy">
+          <img src="assets/bw-2.webp" alt="Bakeworth screenshot" loading="lazy">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="eyebrow" data-reveal>Experience</p>
+    <h2 data-reveal>Where I've worked</h2>
+    <p class="sub" data-reveal>I started working in my second year of university, so the early roles overlap: creWin was remote, the others fit around my classes.</p>
+
+    <div class="timeline">
+      <div class="rail"></div>
+      <div class="card role" data-reveal>
+        <div class="when">Aug 2025 – present</div>
+        <div>
+          <h3>Software Engineer (Mobile / Flutter)</h3>
+          <div class="org">Sporsepeti · Remote · full time until Oct 2026, freelance since</div>
+          <p>Primary mobile engineer and release manager. Built the challenge system, Opponent Finder and the subscription flow; maintain the staff-facing Workers app.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">RevenueCat</span><span class="tag">CI/CD</span><span class="tag">Node.js</span><span class="tag">Go</span></div>
+        </div>
+      </div>
+      <div class="card role" data-reveal>
+        <div class="when">Jul 2023 – Sep 2024</div>
+        <div>
+          <h3>Flutter Developer (part-time)</h3>
+          <div class="org">Uplide · Remote</div>
+          <p>Built Treasure Cloud, a UK marketplace for graded coins (AWS Amplify and Cognito, QR and barcode scanning, Hive, flavors), and Service Tak, a guest-tracking app used by hotels in Antalya. Also shipped Social UP, İşim Sağlık and Royal Mind.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">AWS Amplify</span><span class="tag">REST APIs</span><span class="tag">Hive</span></div>
+        </div>
+      </div>
+      <div class="card role" data-reveal>
+        <div class="when">Feb 2022 – Jan 2024</div>
+        <div>
+          <h3>Flutter Developer</h3>
+          <div class="org">creWin · Remote, full time</div>
+          <p>Built two recruitment apps from scratch: creWin, a pre-recruitment job board for the maritime industry, and Furtherep, which connects companies with sales agents in new regions. Integrated REST APIs and third-party SDKs and built the screens from Figma.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">REST APIs</span><span class="tag">Figma</span></div>
+        </div>
+      </div>
+      <div class="card role" data-reveal>
+        <div class="when">May 2022 – Jun 2022</div>
+        <div>
+          <h3>Flutter Developer</h3>
+          <div class="org">Yeterly</div>
+          <p>A two-month Flutter role alongside creWin.</p>
+        </div>
+      </div>
+      <div class="card role" data-reveal>
+        <div class="when">Apr 2022 – Aug 2022</div>
+        <div>
+          <h3>React Native Developer (Intern)</h3>
+          <div class="org">Alternet Yazılım · On-site</div>
+          <p>Five-month internship building cross-platform features in React Native.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section id="open-source">
+    <p class="eyebrow" data-reveal>Open source</p>
+    <h2 data-reveal>Code other people use</h2>
+    <p class="sub" data-reveal>When a package didn't do what we needed, I wrote one or fixed the upstream.</p>
+    <div class="two">
+      <div class="card item lift" data-reveal>
+        <h3><code>social_story_share</code></h3>
+        <div class="meta">Author · pub.dev · 160/160 pub points</div>
+        <p>A Flutter plugin for sharing to Instagram and Facebook Stories, WhatsApp, Telegram, X and SMS. Swift Package on iOS, Kotlin FileProvider on Android, no CocoaPods. Sporsepeti uses it in production for match-result stories.</p>
+        <a class="link" href="https://pub.dev/packages/social_story_share" target="_blank" rel="noopener">pub.dev →</a>
+      </div>
+      <div class="card item lift" data-reveal>
+        <h3><code>add_2_calendar</code></h3>
+        <div class="meta">Contributor · PR #174 merged, Jun 2026</div>
+        <p>Fixed a method-channel Future that never completed on iOS 17 and later, so the app's "add to calendar" call stopped hanging.</p>
+        <a class="link" href="https://github.com/ja2375/add_2_calendar/pull/174" target="_blank" rel="noopener">Pull request →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="eyebrow" data-reveal>Earlier projects</p>
+    <h2 data-reveal>Client and university work</h2>
+    <p class="sub" data-reveal>Apps I built before Sporsepeti. Click any screenshot to enlarge it.</p>
+
+    <div class="grid">
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img class="wide" src="assets/tc-1.webp" alt="Treasure Cloud" loading="lazy"></div>
+        <div class="body">
+          <h3>Treasure Cloud</h3>
+          <div class="meta">Uplide · 2023–2024 · UK</div>
+          <p>Buy and sell officially graded coins. Scan a coin to list it, track the whole portfolio, run bulk actions.</p>
+          <a class="more" href="https://uplide.com/portfolio/treasure-cloud-en/" target="_blank" rel="noopener">Case study →</a>
+          <div class="tags"><span class="tag">AWS Amplify</span><span class="tag">Cognito</span><span class="tag">QR / barcode</span><span class="tag">Hive</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img class="wide" src="assets/st-1.webp" alt="Service Tak" loading="lazy"></div>
+        <div class="body">
+          <h3>Service Tak</h3>
+          <div class="meta">Uplide · 2024</div>
+          <p>Guest tracking for hotel receptions in Antalya, with QR codes, file uploads and flows for several user roles.</p>
+          <a class="more" href="https://uplide.com/portfolio/service-tak-en/" target="_blank" rel="noopener">Case study →</a>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">QR</span><span class="tag">Role-based flows</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img src="assets/su-1.webp" alt="Social UP" loading="lazy"><img src="assets/su-2.webp" alt="Social UP" loading="lazy"></div>
+        <div class="body">
+          <h3>Social UP</h3>
+          <div class="meta">Uplide · 2024</div>
+          <p>A research app that helps brands reach young and hard-to-reach audiences with surveys.</p>
+          <a class="more" href="https://play.google.com/store/apps/details?id=com.researchmate.socialup" target="_blank" rel="noopener">Google Play →</a>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">REST APIs</span><span class="tag">go_router</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img src="assets/is-2.webp" alt="İşim Sağlık" loading="lazy"><img src="assets/is-3.webp" alt="İşim Sağlık" loading="lazy"></div>
+        <div class="body">
+          <h3>İşim Sağlık</h3>
+          <div class="meta">Uplide · 2024</div>
+          <p>Hiring for the healthcare sector. Two apps: one for job seekers to share their CVs, one for clinics to post jobs.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">REST APIs</span><span class="tag">Responsive UI</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img src="assets/rm-1.webp" alt="Royal Mind" loading="lazy"><img src="assets/rm-2.webp" alt="Royal Mind" loading="lazy"></div>
+        <div class="body">
+          <h3>Royal Mind</h3>
+          <div class="meta">Uplide · 2024</div>
+          <p>A reading app. Books come from a MySQL database and chapters render as HTML, with premium plans.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">flutter_html</span><span class="tag">MySQL</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img class="wide" src="assets/cw-1.webp" alt="creWin" loading="lazy"></div>
+        <div class="body">
+          <h3>creWin</h3>
+          <div class="meta">creWin · 2023</div>
+          <p>A job board for the maritime industry. Companies and crew filter by detailed technical criteria.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Figma</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img src="assets/fu-2.webp" alt="Furtherep" loading="lazy"><img src="assets/fu-3.webp" alt="Furtherep" loading="lazy"></div>
+        <div class="body">
+          <h3>Furtherep</h3>
+          <div class="meta">creWin · 2022</div>
+          <p>Connects companies with local sales agents so they can sell their brand in new regions.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Figma</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img class="wide" src="assets/ce-1.webp" alt="CompanionEyes" loading="lazy"></div>
+        <div class="body">
+          <h3>CompanionEyes</h3>
+          <div class="meta">Graduation project · 2024</div>
+          <p>For visually impaired people: voice-driven video calls to volunteers, and Gemini describing objects around you out loud.</p>
+          <a class="more" href="https://github.com/uemirhanselim/CompanionEyes" target="_blank" rel="noopener">GitHub →</a>
+          <div class="tags"><span class="tag">Gemini AI</span><span class="tag">Video calls</span><span class="tag">Speech to text</span><span class="tag">Isar</span></div>
+        </div>
+      </article>
+      <article class="card proj lift" data-reveal>
+        <div class="shot"><img src="assets/cr-1.webp" alt="Crypto App" loading="lazy"><img src="assets/cr-2.webp" alt="Crypto App" loading="lazy"></div>
+        <div class="body">
+          <h3>Crypto App</h3>
+          <div class="meta">Side project · 2022</div>
+          <p>Live prices and charts from the Binance API, with Provider and Dio.</p>
+          <div class="tags"><span class="tag">Binance API</span><span class="tag">Syncfusion charts</span><span class="tag">Lottie</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="eyebrow" data-reveal>Skills</p>
+    <h2 data-reveal>What I work with</h2>
+    <p class="sub" data-reveal>Flutter is home. The rest is what it took to get apps into the stores and keep them running.</p>
+    <div class="skills">
+      <div class="card skill" data-reveal>
+        <h3>Flutter</h3>
+        <div class="tags"><span class="tag">Dart</span><span class="tag">Provider · BLoC · GetX</span><span class="tag">MVVM</span><span class="tag">Clean Architecture</span><span class="tag">go_router</span><span class="tag">GetIt</span><span class="tag">Hive · SQLite</span><span class="tag">gen-l10n · RTL</span><span class="tag">Platform channels</span></div>
+      </div>
+      <div class="card skill" data-reveal>
+        <h3>Native</h3>
+        <div class="tags"><span class="tag">Swift · SwiftUI</span><span class="tag">SwiftData</span><span class="tag">StoreKit 2</span><span class="tag">Screen Time APIs</span><span class="tag">WidgetKit</span><span class="tag">Kotlin</span><span class="tag">AccessibilityService</span><span class="tag">App Widgets</span><span class="tag">React Native</span></div>
+      </div>
+      <div class="card skill" data-reveal>
+        <h3>Backend</h3>
+        <div class="tags"><span class="tag">Firebase</span><span class="tag">Cloud Functions (TS)</span><span class="tag">Firestore</span><span class="tag">Node.js · Express</span><span class="tag">Go</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">REST · OpenAPI</span></div>
+      </div>
+      <div class="card skill" data-reveal>
+        <h3>Payments & growth</h3>
+        <div class="tags"><span class="tag">RevenueCat</span><span class="tag">Paywalls · A/B tests</span><span class="tag">3-D Secure checkout</span><span class="tag">FCM · APNs</span><span class="tag">Deep links</span><span class="tag">Analytics events</span><span class="tag">ASO</span></div>
+      </div>
+      <div class="card skill" data-reveal>
+        <h3>Shipping & quality</h3>
+        <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Codemagic</span><span class="tag">TestFlight · Play tracks</span><span class="tag">App Store Connect API</span><span class="tag">flutter_test</span><span class="tag">Swift Testing</span><span class="tag">Crashlytics</span></div>
+      </div>
+      <div class="card skill" data-reveal>
+        <h3>AI</h3>
+        <div class="tags"><span class="tag">Gemini on Vertex AI</span><span class="tag">Claude API</span><span class="tag">Prompt design for production</span><span class="tag">Claude Code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY + EDUCATION -->
+  <section id="community">
+    <p class="eyebrow" data-reveal>Community & education</p>
+    <h2 data-reveal>Outside the day job</h2>
+    <p class="sub" data-reveal>Turkish (native) · English (B2+, professional working proficiency)</p>
+    <div class="two">
+      <div class="card item" data-reveal>
+        <h3>B.Sc. Computer Engineering</h3>
+        <div class="meta">Alanya Alaaddin Keykubat University · 2019 – 2024</div>
+        <p>Graduation project: CompanionEyes, an assistive app for visually impaired users.</p>
+      </div>
+      <div class="card item" data-reveal>
+        <h3>Google Developer Student Clubs, ALKU</h3>
+        <div class="meta">Core team member · Sep 2023 – Jun 2024</div>
+        <p>Organised a Flutter hackathon, a "Flutter 101" workshop and meetups for students. Built BioLoop for the Google Solution Challenge 2024.</p>
+      </div>
+      <div class="card item" data-reveal>
+        <h3>DC Flutter Community</h3>
+        <div class="meta">Volunteer mentor · Oct 2023 – Aug 2024</div>
+        <p>Mentored new Flutter developers on architecture, best practices and tools, and helped them plan their way to a first mobile job.</p>
+      </div>
+      <div class="card item" data-reveal>
+        <h3>Writing & video</h3>
+        <div class="meta">Medium · YouTube</div>
+        <p>Wrote <a class="link" href="https://medium.com/@uemirhanselim/why-you-should-start-building-your-architecture-clean-1f84b7aecec7" target="_blank" rel="noopener">Why you should start building your architecture clean</a> and recorded Flutter, Swift and Kotlin videos on <a class="link" href="https://youtube.com/@codediaries20" target="_blank" rel="noopener">Code Diaries</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="card contact" data-reveal>
+    <h2>Let's talk</h2>
+    <p class="sub">Open to Flutter and mobile roles, remote or in Turkey. Email is the fastest way to reach me.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:uemirhanselim@gmail.com">uemirhanselim@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/emirhanselimuzun-631078209/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/uemirhanselim" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://stackoverflow.com/users/16968554/emirhan-selim-uzun" target="_blank" rel="noopener">Stack Overflow</a>
+      <a class="btn" href="https://medium.com/@uemirhanselim" target="_blank" rel="noopener">Medium</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="year">2026</span> Emirhan Selim Uzun</footer>
+
+<dialog id="lightbox">
+  <button aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+  <img alt="">
+</dialog>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+  // theme toggle
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+  });
+
+  // nav border on scroll
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function () { nav.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+
+  // lightbox
+  var box = document.getElementById('lightbox');
+  document.querySelectorAll('.phones img, .shot img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      box.querySelector('img').src = img.src;
+      box.querySelector('img').alt = img.alt;
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // animations
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('anim')) return;
+    if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('anim'); return; }
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ ease: 'power3.out', duration: .8 });
+
+    // hero intro
+    var tl = gsap.timeline({ delay: .1 });
+    tl.from('.hero h1 .line > span', { yPercent: 110, duration: 1, stagger: .1, ease: 'power4.out' })
+      .to('.badges[data-hero]', { opacity: 1, duration: .5 }, 0)
+      .from('.badges[data-hero]', { y: 10, duration: .5 }, 0)
+      .to('.lead[data-hero], .actions[data-hero]', { opacity: 1, stagger: .1 }, .35)
+      .from('.lead[data-hero], .actions[data-hero]', { y: 18, stagger: .1 }, .35)
+      .to('.avatar-wrap[data-hero]', { opacity: 1, duration: 1 }, .2)
+      .from('.avatar-wrap[data-hero]', { scale: .85, rotate: -6, duration: 1.1, ease: 'back.out(1.6)' }, .2)
+      .from('.actions .btn', { y: 10, stagger: .06, duration: .5 }, .5);
+
+    // fade-up reveals, batched so siblings stagger
+    ScrollTrigger.batch('[data-reveal]', {
+      start: 'top 88%',
+      once: true,
+      onEnter: function (els) {
+        gsap.fromTo(els, { opacity: 0, y: 26 }, { opacity: 1, y: 0, stagger: .08, overwrite: true, clearProps: 'transform' });
+      }
+    });
+
+    // stat counters
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var end = +el.dataset.count, suffix = el.dataset.suffix || '', o = { v: 0 };
+      el.textContent = '0' + suffix;
+      ScrollTrigger.create({
+        trigger: el, start: 'top 92%', once: true,
+        onEnter: function () {
+          gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.v) + suffix; } });
+        }
+      });
+    });
+
+    // gentle parallax on screenshots
+    document.querySelectorAll('[data-parallax] img').forEach(function (img, i) {
+      gsap.fromTo(img, { y: 18 + (i % 2) * 14 }, {
+        y: -18 - (i % 2) * 14, ease: 'none',
+        scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: .6 }
+      });
+    });
+
+    // timeline rail draws as you scroll
+    gsap.to('.timeline .rail', {
+      scaleY: 1, ease: 'none',
+      scrollTrigger: { trigger: '.timeline', start: 'top 75%', end: 'bottom 70%', scrub: .5 }
+    });
+
+    // reading progress bar
+    gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+    // highlight the nav link of the section in view
+    document.querySelectorAll('nav .links a').forEach(function (a) {
+      var sec = document.querySelector(a.getAttribute('href'));
+      if (!sec) return;
+      ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', toggleClass: { targets: a, className: 'active' } });
+    });
+
+    // smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var t = document.querySelector(a.getAttribute('href'));
+        if (!t) return;
+        e.preventDefault();
+        window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 64, behavior: 'smooth' });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
